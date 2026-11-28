@@ -1,8 +1,8 @@
-"""Package the distributable files without photographs or build caches."""
+"""Package distributable files, excluding private source photos and build caches."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 ROOT=Path(__file__).resolve().parents[1]
-files=[ROOT/n for n in ['LICENSE','README.md','CHANGELOG.md','requirements.txt','preview.html','specimen.png','normalization-comparison.png','latest-reference-comparison.png','petscii-specimen.png']]
+files=[ROOT/n for n in ['LICENSE','README.md','CHANGELOG.md','requirements.txt','preview.html','specimen.png','normalization-comparison.png','latest-reference-comparison.png','petscii-specimen.png','keyboard.jpg']]
 for folder in ['fonts','glyphs','docs']:
     files+=sorted(p for p in (ROOT/folder).rglob('*') if p.is_file())
 files+=sorted((ROOT/'scripts').glob('*.py'))
